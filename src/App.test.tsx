@@ -167,7 +167,13 @@ describe("App", { timeout: 30_000 }, () => {
 
   it("toggles retro mode with the Konami code, with confetti and a toast", async () => {
     await renderApp();
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    // Fake only the toast timer: jsdom 31 renders frames on the global setTimeout, so vi.useFakeTimers stalls later tests.
+    const toastTimers: (() => void)[] = [];
+    const realSetTimeout = window.setTimeout;
+    vi.spyOn(window, "setTimeout").mockImplementation(((fn: () => void, ms?: number, ...args: unknown[]) =>
+      ms === content.easterEgg.toastMs
+        ? (toastTimers.push(fn), 0)
+        : realSetTimeout(fn, ms, ...args)) as typeof setTimeout);
     const press = () => content.konamiSequence.forEach((key) => fireEvent.keyDown(window, { key }));
 
     act(press);
@@ -179,10 +185,7 @@ describe("App", { timeout: 30_000 }, () => {
     act(press);
     expect(document.documentElement.hasAttribute("data-easter")).toBe(false);
     expect(screen.getByText(content.easterEgg.toastOff)).toBeTruthy();
-    act(() => {
-      vi.advanceTimersByTime(content.easterEgg.toastMs);
-    });
-    vi.useRealTimers();
+    act(() => toastTimers.at(-1)!());
     await waitFor(() => expect(screen.queryByText(content.easterEgg.toastOff)).toBeNull());
   });
 
