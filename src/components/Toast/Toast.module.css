@@ -1,7 +1,7 @@
 .region {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + var(--bottom-bar));
   transform: translateX(-50%);
   z-index: var(--z-toast);
   width: max-content;

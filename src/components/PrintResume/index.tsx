@@ -16,6 +16,8 @@ import {
 import { RichText } from "../RichText";
 import styles from "./PrintResume.module.css";
 
+const DETAILED_ROLES = 3;
+
 const bareUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -74,15 +76,25 @@ export function PrintResume() {
       </Section>
 
       <Section title={sections.experience}>
-        {experienceNodes.map((job) => (
+        {experienceNodes.map((job, i) => (
           <div key={`${job.role}-${job.year}`} className={styles.entry}>
             <div className={styles.entryHead}>
               <h3 className={styles.entryTitle}>
-                {job.role} <span className={styles.org}>· {job.org}</span>
+                {job.role}{" "}
+                <span className={styles.org}>
+                  · {job.org}, {job.location}
+                </span>
               </h3>
               <span className={styles.date}>{job.year}</span>
             </div>
             <p className={styles.body}>{job.detail}</p>
+            {i < DETAILED_ROLES && (
+              <ul className={styles.bullets}>
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            )}
           </div>
         ))}
       </Section>
@@ -94,6 +106,7 @@ export function PrintResume() {
               <h3 className={styles.entryTitle}>{p.title}</h3>
               <span className={styles.date}>{p.type}</span>
             </div>
+            {p.workplace && <p className={styles.tags}>{p.workplace}</p>}
             <p className={styles.body}>{p.desc}</p>
             <p className={styles.tags}>{p.tags.map((t) => t.label).join(" · ")}</p>
           </div>

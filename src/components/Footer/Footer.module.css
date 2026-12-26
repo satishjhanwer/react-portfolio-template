@@ -1,5 +1,5 @@
 .footer {
-  padding: 20px 40px;
+  padding: 20px 40px calc(20px + var(--bottom-bar));
   background: var(--black-a40);
   border-top: 1px solid var(--white-a04);
   display: flex;
@@ -13,7 +13,7 @@
   .footer {
     flex-direction: column;
     text-align: center;
-    padding: 20px 24px;
+    padding: 20px 24px calc(20px + var(--bottom-bar));
   }
 }
 

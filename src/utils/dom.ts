@@ -120,6 +120,11 @@ export function scrollToSection(id: string) {
   cancelActive = cleanup;
 }
 
+export function scrollToTop() {
+  cancelActive?.();
+  window.scrollTo({ top: 0, behavior: behavior() });
+}
+
 export function scrollToSectionWhenReady(id: string, timeoutMs = 6000) {
   if (document.getElementById(id)) {
     scrollToSection(id);

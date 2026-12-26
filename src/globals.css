@@ -124,6 +124,9 @@
   /* Backdrop blur */
   --blur-card: blur(20px);
 
+  /* Height of the phone tab bar: add it to anything fixed to the bottom */
+  --bottom-bar: 0px;
+
   /* Z-index layers */
   --z-nav: 200;
   --z-backdrop: 210;
@@ -132,8 +135,15 @@
   --z-toast: 400;
 }
 
+@media (max-width: 768px) {
+  :root {
+    --bottom-bar: 3.5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-bottom: var(--bottom-bar);
 }
 
 body {

@@ -1,0 +1,73 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    container-type: inline-size;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: var(--z-nav);
+    display: flex;
+    height: var(--bottom-bar);
+    background: linear-gradient(var(--drawer-bg), var(--drawer-bg)) var(--bg);
+    border-top: 1px solid var(--purple-a15);
+  }
+}
+
+.tab {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  padding: 0 2px;
+  font-family: inherit;
+  font-size: var(--fs-sm);
+  line-height: 1.2;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tab svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab[aria-current] {
+  color: var(--cyan);
+  box-shadow: inset 0 2px 0 var(--cyan);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -3px;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.label::first-letter {
+  text-transform: uppercase;
+}
+
+/* Icons only when large text would push the labels off a narrow phone. */
+@container (max-width: 17rem) {
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

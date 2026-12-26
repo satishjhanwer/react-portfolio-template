@@ -96,6 +96,7 @@ export const siteConfig: SiteConfig = {
   projects: [
     {
       id: "designSystem",
+      at: "acme",
       title: "Accessible Design System",
       tags: [
         { label: "React", style: "P" },
@@ -107,6 +108,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       id: "dashboard",
+      at: "techstart",
       title: "Analytics Dashboard",
       tags: [
         { label: "Next.js", style: "P" },
@@ -116,6 +118,7 @@ export const siteConfig: SiteConfig = {
     },
     {
       id: "checkout",
+      at: "webworks",
       title: "Mobile-first Checkout",
       tags: [
         { label: "React", style: "P" },

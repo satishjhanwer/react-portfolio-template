@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { LazyMotion, domAnimation } from "framer-motion";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -8,14 +8,16 @@ import {
   commandPalette,
   navLinks,
   navMenuLabel,
+  tabBarCopy,
 } from "../../i18n/content";
 import { resizeAll } from "../../test/helpers";
 import { Nav } from ".";
 
-const scrollToSection = vi.hoisted(() => vi.fn());
+const { scrollToSection, scrollToTop } = vi.hoisted(() => ({ scrollToSection: vi.fn(), scrollToTop: vi.fn() }));
 vi.mock("../../utils/dom", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../utils/dom")>()),
   scrollToSection,
+  scrollToTop,
 }));
 
 function renderNav(prefsOpen = false) {
@@ -34,7 +36,7 @@ function renderNav(prefsOpen = false) {
   return props;
 }
 
-const hamburger = () => screen.getByRole("button", { name: /menu/i });
+const hamburger = () => screen.getAllByRole("button", { name: /menu/i })[0];
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -113,6 +115,59 @@ describe("Nav", () => {
     expect(hamburger().getAttribute("aria-expanded")).toBe("false");
   });
 
+  describe("phone tab bar", () => {
+    const tabs = () => within(screen.getByRole("navigation", { name: tabBarCopy.label }));
+    const label = (id: string) => navLinks.find((l) => l.id === id)!.label;
+    const addSection = (id: string, top: number) => {
+      const el = document.createElement("section");
+      el.id = id;
+      el.getBoundingClientRect = () => ({ top }) as DOMRect;
+      document.body.append(el);
+      return el;
+    };
+    const scroll = (y: number, height: number) => {
+      vi.stubGlobal("scrollY", y);
+      vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(height);
+      act(() => {
+        window.dispatchEvent(new Event("scroll"));
+      });
+    };
+
+    it("goes to the top, to the main sections and to the menu", () => {
+      renderNav();
+      fireEvent.click(tabs().getByRole("button", { name: tabBarCopy.home }));
+      expect(scrollToTop).toHaveBeenCalledOnce();
+      for (const id of ["projects", "experience", "contact"]) {
+        fireEvent.click(tabs().getByRole("button", { name: label(id) }));
+        act(() => {
+          vi.advanceTimersByTime(50);
+        });
+        expect(scrollToSection).toHaveBeenLastCalledWith(id);
+      }
+      const menu = tabs().getByRole("button", { name: tabBarCopy.menu });
+      fireEvent.click(menu);
+      expect(menu.getAttribute("aria-expanded")).toBe("true");
+    });
+
+    it("marks the section being read, and the last one at the bottom of the page", () => {
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation((cb) => {
+        cb(0);
+        return 0;
+      });
+      const sections = [addSection("projects", -100), addSection("contact", 5_000)];
+      const isCurrent = (name: string) =>
+        tabs().getByRole("button", { name }).getAttribute("aria-current") === "location";
+      renderNav();
+      scroll(500, 10_000);
+      expect([tabBarCopy.home, label("projects"), label("contact")].map(isCurrent)).toEqual([false, true, false]);
+      scroll(10_000, 10_000);
+      expect(isCurrent(label("contact"))).toBe(true);
+      sections.forEach((el) => el.remove());
+      scroll(0, 10_000);
+      expect(isCurrent(tabBarCopy.home)).toBe(true);
+    });
+  });
+
   it("opens the status link from the drawer", () => {
     renderNav();
     fireEvent.click(hamburger());
@@ -125,7 +180,7 @@ describe("Nav", () => {
 
   it("switches to the compact menu when the links don't fit", () => {
     renderNav();
-    const nav = screen.getByRole("navigation");
+    const nav = screen.getAllByRole("navigation")[0];
     const links = nav.querySelector("ul")!;
     Object.defineProperty(nav, "clientWidth", { value: 400, configurable: true });
     Object.defineProperty(links, "scrollWidth", { value: 900, configurable: true });

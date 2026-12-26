@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
 import styles from "./Experience.module.css";
-import { experienceNodes, resumeUrl, hero } from "../../i18n/content";
+import { experienceNodes, resumeUrl, hero, roleDetails } from "../../i18n/content";
 import { SectionHeader } from "../SectionHeader";
 import { TimelineList } from "../TimelineList";
 import { useSectionInView } from "../../hooks/useSectionInView";
@@ -22,9 +22,22 @@ export function Experience() {
           logo: n.logo,
           logoAlt: n.org,
           heading: n.role,
-          subtitle: n.org,
+          subtitle: `${n.org} · ${n.location}`,
           subtitleClassName: styles.org,
           detail: n.detail,
+          more: n.points.length > 0 && (
+            <details className={styles.more}>
+              <summary className={styles.moreLabel}>
+                {roleDetails}
+                <span className="sr-only">: {n.role}</span>
+              </summary>
+              <ul className={styles.points}>
+                {n.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </details>
+          ),
           active: n.active,
         })}
       />
