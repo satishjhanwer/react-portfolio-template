@@ -34,6 +34,7 @@ export function Projects() {
               transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}>
               <div className={styles.type}>{p.type}</div>
               <div className={styles.title}>{p.title}</div>
+              {p.workplace && <div className={styles.workplace}>{p.workplace}</div>}
               <div className={styles.desc}>{p.desc}</div>
               <div className={styles.tags}>
                 {p.tags.map((t: Tag) => (

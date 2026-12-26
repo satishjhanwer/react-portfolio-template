@@ -24,6 +24,7 @@ const en = {
     awards: { label: "awards" },
     contact: { label: "contact" },
   },
+  tabBarCopy: { label: "Quick navigation", home: "home", menu: "menu" },
   navMenuLabel: { open: "Open menu", close: "Close menu" },
   availability: {
     compact: "available",
@@ -88,24 +89,38 @@ const en = {
     "dev-notes": "Notes and snippets I keep coming back to.",
     "weekend-project": "A fun side project built over a weekend.",
   },
+  roleDetails: "What I did there",
   experienceNodes: {
     acme: {
       year: "2023 - present",
       role: "Senior Frontend Engineer",
+      location: "London, UK",
       detail:
         "Leading frontend architecture and mentoring a team of five engineers. Shipping fast, accessible web apps used by millions.",
+      points: [
+        "Led the design system used by six product teams.",
+        "Set the team's code-review and accessibility standards.",
+        "Replace these with 2-5 short results of your own, with numbers where you can.",
+      ],
     },
     techstart: {
       year: "2020 - 2023",
       role: "Frontend Engineer",
+      location: "Manchester, UK",
       detail:
         "Built core product features with React and TypeScript, and cut page load time by 40% through performance work.",
+      points: [
+        "Built the analytics dashboard, from first prototype to launch.",
+        "Cut page load time by 40% with code splitting and image work.",
+      ],
     },
     webworks: {
       year: "2018 - 2020",
       role: "Junior Developer",
+      location: "Leeds, UK",
       detail:
         "Built responsive websites for clients across many industries, learning HTML, CSS and JavaScript in depth.",
+      points: ["Rebuilt a mobile-first checkout flow.", "Added end-to-end tests for every payment path."],
     },
   },
   educationNodes: {

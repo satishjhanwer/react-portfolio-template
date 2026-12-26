@@ -136,6 +136,53 @@ describe("sections", () => {
     );
   });
 
+  it("Contact copies the email address and confirms it", async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    render(withMotion(<Contact />));
+    const copy = screen.getByRole("button", { name: content.commandLabels.copyEmail });
+    fireEvent.click(copy);
+    await act(async () => {});
+    expect(writeText).toHaveBeenCalledWith(content.email);
+    expect(copy.textContent).toBe(content.commandHints.copied);
+    expect(screen.getByRole("status").textContent).toBe(content.commandPalette.copied);
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(copy.textContent).toBe(content.commandLabels.copyEmail);
+    vi.useRealTimers();
+  });
+
+  it("Contact opens the mail app when copying fails", async () => {
+    const writeText = vi.fn(() => Promise.reject(new Error("denied")));
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    render(withMotion(<Contact />));
+    fireEvent.click(screen.getByRole("button", { name: content.commandLabels.copyEmail }));
+    expect(await screen.findByText(content.commandPalette.copyFailed)).toBeTruthy();
+    expect(click).toHaveBeenCalledOnce();
+  });
+
+  it("Projects shows where each one was done", () => {
+    render(withMotion(<Projects />));
+    for (const p of content.projects.filter((p) => p.workplace)) {
+      expect(document.getElementById(p.anchorId)!.textContent).toContain(p.workplace);
+    }
+  });
+
+  it("Experience shows each role's location, and its results in a closed disclosure", () => {
+    render(withMotion(<Experience />));
+    const entries = document.querySelectorAll(".timeline-entry");
+    content.experienceNodes.forEach((n, i) => {
+      expect(entries[i].textContent).toContain(`${n.org} · ${n.location}`);
+      const details = entries[i].querySelector("details");
+      expect(!!details).toBe(n.points.length > 0);
+      expect(details?.open ?? false).toBe(false);
+      expect([...entries[i].querySelectorAll("li")].map((li) => li.textContent)).toEqual(n.points);
+    });
+  });
+
   it("Contact greets the visitor and links the email", () => {
     render(withMotion(<Contact />));
     expect(screen.getByRole("link", { name: new RegExp(content.email) }).getAttribute("href")).toBe(
@@ -303,6 +350,7 @@ describe("small components", () => {
     expect(root.textContent).toContain("github.com/your-username");
     for (const job of content.experienceNodes) {
       expect(root.textContent).toContain(job.role);
+      expect(root.textContent).toContain(job.location);
     }
     for (const a of content.awards) {
       expect(root.textContent).toContain(a.title);

@@ -25,6 +25,7 @@ const es: Messages = {
     awards: { label: "premios" },
     contact: { label: "contacto" },
   },
+  tabBarCopy: { label: "Navegación rápida", home: "inicio", menu: "menú" },
   navMenuLabel: { open: "Abrir menú", close: "Cerrar menú" },
   availability: {
     compact: "disponible",
@@ -89,23 +90,37 @@ const es: Messages = {
     "dev-notes": "Notas y fragmentos a los que siempre vuelvo.",
     "weekend-project": "Un proyecto personal hecho en un fin de semana.",
   },
+  roleDetails: "Qué hice allí",
   experienceNodes: {
     acme: {
       year: "2023 - actualidad",
       role: "Ingeniera frontend sénior",
+      location: "Londres, Reino Unido",
       detail:
         "Lidera la arquitectura frontend y orienta a un equipo de cinco ingenieros. Crea aplicaciones web rápidas y accesibles que usan millones de personas.",
+      points: [
+        "Dirigió el sistema de diseño que usan seis equipos de producto.",
+        "Definió los estándares de revisión de código y accesibilidad del equipo.",
+        "Sustituye estos puntos por 2-5 resultados breves tuyos, con cifras si puedes.",
+      ],
     },
     techstart: {
       year: "2020 - 2023",
       role: "Ingeniera frontend",
+      location: "Mánchester, Reino Unido",
       detail:
         "Desarrolló funciones clave del producto con React y TypeScript y redujo un 40 % el tiempo de carga con trabajo de rendimiento.",
+      points: [
+        "Creó el panel de analítica, desde el primer prototipo hasta el lanzamiento.",
+        "Redujo un 40 % el tiempo de carga con división de código y optimización de imágenes.",
+      ],
     },
     webworks: {
       year: "2018 - 2020",
       role: "Desarrolladora júnior",
+      location: "Leeds, Reino Unido",
       detail: "Creó sitios web adaptables para clientes de muchos sectores y aprendió a fondo HTML, CSS y JavaScript.",
+      points: ["Rehízo un proceso de pago mobile-first.", "Añadió pruebas end-to-end para cada forma de pago."],
     },
   },
   educationNodes: {

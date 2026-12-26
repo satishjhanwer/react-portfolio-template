@@ -4,6 +4,7 @@ import { yearsExperience } from "../utils/experience";
 import { locale } from "./locale";
 import en from "./locales/en";
 import type { Messages } from "./messages";
+import { workplace } from "./workplace";
 
 const loaders: Record<string, () => Promise<{ default: Messages }>> = {
   es: () => import("./locales/es"),
@@ -43,6 +44,7 @@ export const navLinks = cfg.navLinks.map(({ id }) => ({
   id,
   ...text<{ label: string; title?: string }>(m.navLinks, id),
 }));
+export const tabBarCopy = m.tabBarCopy;
 export const navMenuLabel = m.navMenuLabel;
 
 export const availability = { ...cfg.availability, ...m.availability };
@@ -95,9 +97,10 @@ const anchorId = (title: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")}`;
 
-export const projects = cfg.projects.map(({ id, ...project }) => ({
+export const projects = cfg.projects.map(({ id, at, ...project }) => ({
   ...project,
   anchorId: anchorId(project.title),
+  workplace: workplace(m, at),
   ...text(m.projects, id),
 }));
 export const repos = cfg.repos.map((repo) => ({
@@ -105,6 +108,7 @@ export const repos = cfg.repos.map((repo) => ({
   desc: text(m.repos, repo.name),
 }));
 
+export const roleDetails = m.roleDetails;
 export const experienceNodes = cfg.experienceNodes.map(({ id, ...node }) => ({
   ...node,
   ...text(m.experienceNodes, id),

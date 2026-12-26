@@ -353,12 +353,9 @@
   }
 
   .links,
-  .status {
+  .status,
+  .nav[data-compact] .hamburger {
     display: none;
-  }
-
-  .hamburger {
-    display: flex;
   }
 
   .actions {

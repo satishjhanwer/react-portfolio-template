@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { m } from "framer-motion";
 import { site } from "../i18n/content";
 import { Image } from "./Image";
@@ -12,6 +13,7 @@ export interface TimelineEntryProps {
   subtitle: string;
   subtitleClassName?: string;
   detail?: string;
+  more?: ReactNode;
   active?: boolean;
   reached?: boolean;
 }
@@ -26,6 +28,7 @@ export function TimelineEntry({
   subtitle,
   subtitleClassName,
   detail,
+  more,
   active,
   reached,
 }: TimelineEntryProps) {
@@ -51,6 +54,7 @@ export function TimelineEntry({
           </div>
         </div>
         {detail && <div className="timeline-detail">{detail}</div>}
+        {more}
       </div>
     </m.div>
   );

@@ -44,6 +44,7 @@ export interface SiteConfig {
     tags: { label: string; style: Accent }[];
     featured?: boolean;
     glowC?: boolean;
+    at?: string;
     url?: string;
   }[];
   repos: {

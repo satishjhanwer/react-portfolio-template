@@ -50,6 +50,7 @@ React 19 + TypeScript + Vite, a single page with no router; navigation is by sec
 - **[src/i18n/content.ts](src/i18n/content.ts)** picks the locale (`?lang=` → `localStorage["lang"]` → browser languages → `en`), joins it with `siteConfig` by id and exports named values. Components import from it; no hard-coded copy.
 - **New text** goes into `en.ts` and then every other language. For list items (projects, jobs, awards…), add the item with an `id` to `siteConfig` and its text under the same id in each language file. Never translate ids, URLs or icons. No logic in content files.
 - **Adding a language:** copy `en.ts`, translate it, add the code to `locales` and `languageNames`, and add a loader line in `content.ts`. Removing one is the reverse.
+- **Work history:** each role has a `location` and `points` (short results, shown in a disclosure and, for the three latest roles, in the print résumé). For a role without any, use `points: [] as string[]` in `en.ts`. A project's optional `at` is the id of the job or degree it was done at.
 - **Years of experience** comes from `careerStart` via `yearsExperience`; never hard-code it. A Vite plugin fills `{{YEARS_EXPERIENCE}}` in `index.html` and the manifest.
 - **Icons:** skill and social icons come from [src/assets/icons/sprite.svg](src/assets/icons/sprite.svg). An `icon` in `site.config.ts` must exactly match a `<symbol id>` (a test checks this). To add one, take the SVG from [Devicon](https://devicon.dev), turn `<svg>` into `<symbol id="<name>-<variant>" viewBox="0 0 128 128">`, use `fill="currentColor"` for near-black or near-white fills, and prefix any internal ids uniquely, because all symbols share one document.
 - **Generated files:** the 1200×630 `og-image.png` is rendered at build time ([scripts/og-image.ts](scripts/og-image.ts)) from the site data plus the optional `public/og-photo.jpg`; never commit a `public/og-image.png`. `npm run icons` writes the logo and icons with the letters as outlines; never use `<text>` in an SVG icon, because an SVG loaded as an image can't use web fonts.
@@ -68,6 +69,7 @@ CSS Modules plus tokens in [src/globals.css](src/globals.css), with no Tailwind.
   - Never put white text on bright accents.
   - Accent buttons: `var(--grad-btn)` or `--grad-cta` with `color: var(--on-accent)`, hovered with `filter: brightness(1.1)`, not `opacity`.
   - `--text-ghost` is decorative only.
+- **Phone tab bar** ([TabBar.tsx](src/components/Nav/TabBar.tsx), 768px and below) replaces the hamburger. Anything fixed to the bottom of the screen adds `--bottom-bar` to its offset.
 - **Accessibility prefs** ([src/utils/a11yPrefs.ts](src/utils/a11yPrefs.ts)): saved to `localStorage` and mirrored as `data-*` on `<html>` (text size, contrast, font, motion, cursor, links, vision), and applied before first paint by an inline script. Keep that script and `applyPrefs()` in sync. New UI must work under every pref, so size text in `rem`.
 
 ## Other gotchas

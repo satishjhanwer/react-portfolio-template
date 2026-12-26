@@ -25,6 +25,7 @@ const fr: Messages = {
     awards: { label: "distinctions" },
     contact: { label: "contact" },
   },
+  tabBarCopy: { label: "Navigation rapide", home: "accueil", menu: "menu" },
   navMenuLabel: { open: "Ouvrir le menu", close: "Fermer le menu" },
   availability: {
     compact: "disponible",
@@ -89,24 +90,41 @@ const fr: Messages = {
     "dev-notes": "Des notes et extraits que je consulte souvent.",
     "weekend-project": "Un projet perso construit en un week-end.",
   },
+  roleDetails: "Ce que j’y ai fait",
   experienceNodes: {
     acme: {
       year: "2023 - aujourd’hui",
       role: "Ingénieure frontend senior",
+      location: "Londres, Royaume-Uni",
       detail:
         "Pilote l’architecture frontend et accompagne une équipe de cinq ingénieurs. Livre des applications web rapides et accessibles utilisées par des millions de personnes.",
+      points: [
+        "A dirigé le design system utilisé par six équipes produit.",
+        "A défini les standards de revue de code et d’accessibilité de l’équipe.",
+        "Remplacez ces points par 2 à 5 résultats courts, chiffrés si possible.",
+      ],
     },
     techstart: {
       year: "2020 - 2023",
       role: "Ingénieure frontend",
+      location: "Manchester, Royaume-Uni",
       detail:
         "A développé des fonctionnalités clés du produit en React et TypeScript, et réduit de 40 % le temps de chargement grâce à un travail sur les performances.",
+      points: [
+        "A créé le tableau de bord analytique, du premier prototype au lancement.",
+        "A réduit de 40 % le temps de chargement grâce au découpage du code et à l’optimisation des images.",
+      ],
     },
     webworks: {
       year: "2018 - 2020",
       role: "Développeuse junior",
+      location: "Leeds, Royaume-Uni",
       detail:
         "A créé des sites responsives pour des clients de nombreux secteurs, en approfondissant HTML, CSS et JavaScript.",
+      points: [
+        "A repensé un tunnel de paiement mobile-first.",
+        "A ajouté des tests de bout en bout pour chaque moyen de paiement.",
+      ],
     },
   },
   educationNodes: {

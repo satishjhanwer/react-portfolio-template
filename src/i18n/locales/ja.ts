@@ -25,6 +25,7 @@ const ja: Messages = {
     awards: { label: "受賞歴" },
     contact: { label: "連絡先" },
   },
+  tabBarCopy: { label: "クイックナビゲーション", home: "ホーム", menu: "メニュー" },
   navMenuLabel: { open: "メニューを開く", close: "メニューを閉じる" },
   availability: {
     compact: "求職中",
@@ -89,24 +90,38 @@ const ja: Messages = {
     "dev-notes": "何度も見返しているメモとスニペット集。",
     "weekend-project": "週末に作った遊びのプロジェクト。",
   },
+  roleDetails: "担当した仕事",
   experienceNodes: {
     acme: {
       year: "2023 - 現在",
       role: "シニア・フロントエンドエンジニア",
+      location: "イギリス・ロンドン",
       detail:
         "フロントエンドのアーキテクチャを主導し、5 名のエンジニアを指導。数百万人が使う、高速でアクセシブルな Web アプリを提供しています。",
+      points: [
+        "6 つのプロダクトチームが使うデザインシステムを主導。",
+        "チームのコードレビューとアクセシビリティの基準を策定。",
+        "ここを、あなた自身の成果 2〜5 件に置き換えてください。できれば数字も入れましょう。",
+      ],
     },
     techstart: {
       year: "2020 - 2023",
       role: "フロントエンドエンジニア",
+      location: "イギリス・マンチェスター",
       detail:
         "React と TypeScript でプロダクトの主要機能を開発し、パフォーマンス改善でページの読み込み時間を 40% 短縮しました。",
+      points: [
+        "分析ダッシュボードを、最初の試作からリリースまで開発。",
+        "コード分割と画像の最適化で、ページの読み込み時間を 40% 短縮。",
+      ],
     },
     webworks: {
       year: "2018 - 2020",
       role: "ジュニア開発者",
+      location: "イギリス・リーズ",
       detail:
         "さまざまな業界のクライアント向けにレスポンシブな Web サイトを制作し、HTML・CSS・JavaScript を深く学びました。",
+      points: ["モバイルファーストの決済フローを作り直し。", "すべての支払い方法に E2E テストを追加。"],
     },
   },
   educationNodes: {

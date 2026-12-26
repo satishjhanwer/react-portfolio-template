@@ -86,6 +86,13 @@
   z-index: 1;
 }
 
+.workplace {
+  font-size: var(--fs-md);
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+}
+
 .featured .title {
   font-size: var(--fs-2xl);
 }

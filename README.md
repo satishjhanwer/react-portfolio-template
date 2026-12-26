@@ -8,6 +8,8 @@ A premium, data-driven developer portfolio built with **React**, **TypeScript**,
 - **4 languages** - English, Spanish, French and Japanese, picked from the browser. Switch in the nav or with `?lang=es`.
 - **3 auto-switching themes** - Indigo (day), Sunset (evening), Arctic (night). Visitors can also pick one themselves.
 - **Command palette** - `Ctrl/⌘ + K` to jump to any section, project or profile, copy your email or switch theme.
+- **Phone tab bar** - Home, projects, experience, contact and menu within thumb reach.
+- **Expandable work history** - A one-line summary per role, with the results one tap away.
 - **Printable résumé** - `Ctrl/⌘ + P` prints a clean résumé built from the same data, so it's never out of date.
 - **Accessibility preferences** - Text size, high contrast, readable font, reduced motion, underlined links and a colour-vision preview.
 - **Framer Motion animations** - Scroll-triggered entrances, tilt cards and a scroll-driven timeline, all off under `prefers-reduced-motion`.
@@ -16,7 +18,7 @@ A premium, data-driven developer portfolio built with **React**, **TypeScript**,
 - **SEO optimized** - Meta tags, JSON-LD structured data, sitemap, and an Open Graph card generated at build time.
 - **WCAG 2.2 AA accessible** - Semantic HTML, keyboard navigation, skip links, contrast-checked in every theme.
 - **Mobile-first responsive** - Looks great on all screen sizes.
-- **Tested** - 351 Vitest tests at ~99% coverage.
+- **Tested** - 362 Vitest tests at ~99% coverage.
 
 ## 🏁 Quick Start
 
@@ -105,17 +107,17 @@ git grep -n -i -e "satish" -e "jhanwer" -e "react-portfolio-template" -- ':!LICE
 
 Facts that don't change with language live in `src/site.config.ts`. The words live in `src/i18n/locales/en.ts`, under the same ids.
 
-| What                         | `site.config.ts`                                                  | `locales/en.ts`                       |
-| ---------------------------- | ----------------------------------------------------------------- | ------------------------------------- |
-| Name, initials, career start | `site`, `hero`, `careerStart`                                     | `site.pageTitle`, `hero`              |
-| About & key numbers          | `stats`, `impact`                                                 | `about`, `stats`, `impact`            |
-| Skills                       | `skillCategories` (icons from [devicon.dev](https://devicon.dev)) | `skillCategories`                     |
-| Projects                     | `projects` (title, tags, link)                                    | `projects` (type, description)        |
-| Open source                  | `repos` (name, stars, forks, URL)                                 | `repos`                               |
-| Work history                 | `experienceNodes` (company, logo, current role)                   | `experienceNodes` (dates, role, text) |
-| Education & awards           | `educationNodes`, `awards`                                        | `educationNodes`, `awards`            |
-| Contact & socials            | `email`, `socials`, `availability`                                | `heading`, `note`, `openTo`           |
-| Résumé headline & highlights | `resumeUrl`                                                       | `profile`                             |
+| What                         | `site.config.ts`                                                  | `locales/en.ts`                                           |
+| ---------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
+| Name, initials, career start | `site`, `hero`, `careerStart`                                     | `site.pageTitle`, `hero`                                  |
+| About & key numbers          | `stats`, `impact`                                                 | `about`, `stats`, `impact`                                |
+| Skills                       | `skillCategories` (icons from [devicon.dev](https://devicon.dev)) | `skillCategories`                                         |
+| Projects                     | `projects` (title, tags, link, `at`: the job or degree id)        | `projects` (type, description)                            |
+| Open source                  | `repos` (name, stars, forks, URL)                                 | `repos`                                                   |
+| Work history                 | `experienceNodes` (company, logo, current role)                   | `experienceNodes` (dates, role, location, text, `points`) |
+| Education & awards           | `educationNodes`, `awards`                                        | `educationNodes`, `awards`                                |
+| Contact & socials            | `email`, `socials`, `availability`                                | `heading`, `note`, `openTo`                               |
+| Résumé headline & highlights | `resumeUrl`                                                       | `profile`                                                 |
 
 > **Note:** Years of experience are calculated from `careerStart`, so they never go stale.
 

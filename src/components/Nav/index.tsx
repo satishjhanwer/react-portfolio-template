@@ -11,11 +11,14 @@ import {
   site,
   availabilityFull,
 } from "../../i18n/content";
-import { scrollToSection, modKeyLabel } from "../../utils/dom";
+import { scrollToSection, scrollToTop, modKeyLabel } from "../../utils/dom";
 import { useBodyClass } from "../../hooks/useBodyClass";
+import { useCurrentSection } from "../../hooks/useCurrentSection";
+import { TabBar } from "./TabBar";
 import { LanguageSwitcher } from "../LanguageSwitcher";
 
 const MIN_LINKS_GAP = 24;
+const SECTION_IDS = navLinks.map((l) => l.id);
 
 interface NavProps {
   onOpenPalette: () => void;
@@ -32,6 +35,8 @@ export function Nav({ onOpenPalette, onPreloadPalette, prefsOpen, onTogglePrefs,
   const logoRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLUListElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
+
+  const current = useCurrentSection(SECTION_IDS);
 
   const scrollTo = (id: string) => {
     setOpen(false);
@@ -156,6 +161,14 @@ export function Nav({ onOpenPalette, onPreloadPalette, prefsOpen, onTogglePrefs,
           </button>
         </div>
       </m.nav>
+
+      <TabBar
+        current={current}
+        menuOpen={open}
+        onHome={scrollToTop}
+        onSelect={scrollTo}
+        onMenu={() => setOpen((o) => !o)}
+      />
 
       <AnimatePresence>
         {open && (

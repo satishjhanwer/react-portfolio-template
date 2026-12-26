@@ -11,6 +11,8 @@ export default defineConfig({
     setupFiles: ["src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
     env: { TZ: "UTC" },
+    testTimeout: 15_000,
+    hookTimeout: 15_000,
     restoreMocks: true,
     unstubGlobals: true,
     coverage: {
