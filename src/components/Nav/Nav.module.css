@@ -185,7 +185,7 @@
   font-family: inherit;
   font-size: var(--fs-xs);
   letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: var(--white-a05);
   border: 1px solid var(--white-a10);
   border-radius: var(--radius-pill);

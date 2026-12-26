@@ -61,7 +61,7 @@
   background: var(--purple-a08);
   border: 1px solid var(--purple-a20);
   font-size: var(--fs-sm);
-  color: var(--purple);
+  color: var(--purple-light);
   letter-spacing: 0.03em;
 }
 
